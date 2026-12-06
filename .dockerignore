@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.DS_Store
+README.md
+charts
+k8s
+k8s-demo
+*.test
+*.out
+.env
+.env.*

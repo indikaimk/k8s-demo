@@ -1,0 +1,55 @@
+replicaCount: 2
+
+image:
+  repository: k8s-demo
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: k8s-demo.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+postgresql:
+  # Set to true to deploy a PostgreSQL StatefulSet alongside the app.
+  # Set to false to run stateless (in-memory) or connect to externalUrl.
+  enabled: true
+  image:
+    repository: postgres
+    tag: "16-alpine"
+    pullPolicy: IfNotPresent
+  auth:
+    username: demo
+    password: demopassword
+    database: k8sdemo
+  persistence:
+    enabled: true
+    size: 1Gi
+    storageClass: ""
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  # Optional: use an external PostgreSQL DSN when postgresql.enabled is false.
+  externalUrl: ""

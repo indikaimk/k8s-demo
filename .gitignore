@@ -1,0 +1,19 @@
+# Compiled Go binaries & test outputs
+/k8s-demo
+*.test
+*.out
+coverage.txt
+
+# Packaged Helm charts & local value overrides
+*.tgz
+values.local.yaml
+*.local.yaml
+
+# Local environment / secrets
+.env
+.env.*
+
+# macOS & editors
+.DS_Store
+.idea/
+.vscode/
